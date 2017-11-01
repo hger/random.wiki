@@ -11,11 +11,14 @@ Add settings for iptables like below:
 
 Install docker:
 
+    yum install yum-utils -y
     yum-config-manager  --add-repo https://download.docker.com/linux/centos/docker-ce.repo
     yum install docker-ce -y
     systemctl enable docker
     gpasswd -a yourusername docker
     systemctl start docker
+    mkdir -p /data/templates
+    mkdir -p /data/portainer
 
 Create the three containers needed:
 
