@@ -23,6 +23,7 @@ Create the three containers needed:
     docker run --name daproxy --label owner=kalle -p 8080:8080 -p 80:80 -v /data/traefik.toml:/etc/traefik/traefik.toml -v /var/run/docker.sock:/var/run/docker.sock traefik
 
 /data/traefik.toml:
+
     [web]
     address = ":8080"
     [docker]
@@ -31,6 +32,7 @@ Create the three containers needed:
 
 
 /etc/systemd/system/docker-daproxy.service:
+
     [Unit]
     Description=daproxy container
     Requires=docker.service
