@@ -16,56 +16,62 @@ Install docker:
     gpasswd -a yourusername docker
     systemctl start docker
 
-docker run --name template -v "/data/templates:/usr/share/nginx/html" --label owner=kalle nginx:stable-alpine
+Create the three containers needed:
 
-docker run --name portainer -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /data/portainer:/data --link template -l owner=kalle portainer/portainer --templates http://template/templates.json
+    docker run --name template -v "/data/templates:/usr/share/nginx/html" --label owner=kalle nginx:stable-alpine
+    docker run --name portainer -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /data/portainer:/data --link template -l owner=kalle portainer/portainer --templates http://template/templates.json
+    docker run --name daproxy --label owner=kalle -p 8080:8080 -p 80:80 -v /data/traefik.toml:/etc/traefik/traefik.toml -v /var/run/docker.sock:/var/run/docker.sock traefik
 
-docker run --name daproxy -p 80:80 -v /var/run/docker.sock:/tmp/docker.sock:ro --label owner=kalle jwilder/nginx-proxy
+/data/traefik.toml:
+    [web]
+    address = ":8080"
+    [docker]
+    domain = "docker.your.domain
+    watch = true
 
 
 /etc/systemd/system/docker-daproxy.service:
+    [Unit]
+    Description=daproxy container
+    Requires=docker.service
+    After=docker.service
 
-[Unit]
-Description=daproxy container
-Requires=docker.service
-After=docker.service
+    [Service]
+    Restart=always
+    ExecStart=/usr/bin/docker start -a daproxy
+    ExecStop=/usr/bin/docker stop -t 2 daproxy
 
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker start -a daproxy
-ExecStop=/usr/bin/docker stop -t 2 daproxy
-
-[Install]
-WantedBy=default.target
+    [Install]
+    WantedBy=default.target
 
 
 /etc/systemd/system/docker-template.service:
 
-[Unit]
-Description=Template container
-Requires=docker.service
-After=docker.service
+    [Unit]
+    Description=Template container
+    Requires=docker.service
+    After=docker.service
 
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker start -a template
-ExecStop=/usr/bin/docker stop -t 2 template
+    [Service]
+    Restart=always
+    ExecStart=/usr/bin/docker start -a template
+    ExecStop=/usr/bin/docker stop -t 2 template
 
-[Install]
-WantedBy=default.target
+    [Install]
+    WantedBy=default.target
 
 
 /etc/systemd/system/docker-portainer.service:
 
-[Unit]
-Description=Portainer container
-Requires=docker.service
-After=docker.service
+    [Unit]
+    Description=Portainer container
+    Requires=docker.service
+    After=docker.service
 
-[Service]
-Restart=always
-ExecStart=/usr/bin/docker start -a portainer
-ExecStop=/usr/bin/docker stop -t 2 portainer
+    [Service]
+    Restart=always
+    ExecStart=/usr/bin/docker start -a portainer
+    ExecStop=/usr/bin/docker stop -t 2 portainer
 
-[Install]
-WantedBy=default.target
+    [Install]
+    WantedBy=default.target
