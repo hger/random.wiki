@@ -10,15 +10,11 @@ Add settings for iptables like below:
 
 Install docker:
 
-yum-config-manager  --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-
-yum install docker-ce -y
-
-systemctl enable docker
-
-gpasswd -a yourusername docker
-
-systemctl start docker
+    yum-config-manager  --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    yum install docker-ce -y
+    systemctl enable docker
+    gpasswd -a yourusername docker
+    systemctl start docker
 
 docker run --name template -v "/data/templates:/usr/share/nginx/html" --label owner=kalle nginx:stable-alpine
 
