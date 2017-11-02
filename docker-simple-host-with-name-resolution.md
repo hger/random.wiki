@@ -1,5 +1,7 @@
 Register new domain in DNS and add an alias to * in FQDN like so: *.docker.your.domain
 
+    *.docker.esss.lu.se IN  CNAME   docker.esss.lu.se.
+
 Install new server with centos 7 or other cool stuff.
 
 Add settings for iptables like below:
