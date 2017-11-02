@@ -23,7 +23,7 @@ Install docker:
 Create the three containers needed:
 
     docker run --name template -v "/data/templates:/usr/share/nginx/html" --label owner=kalle nginx:stable-alpine
-    docker run --name portainer -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /data/portainer:/data --link template -l owner=kalle portainer/portainer --templates http://template/templates.json
+    docker run --name portainer -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /data/portainer:/data --link template -l owner=kalle portainer/portainer --hide-label owner=kalle --templates http://template/templates.json
     docker run --name daproxy --label owner=kalle -p 8080:8080 -p 80:80 -v /data/traefik.toml:/etc/traefik/traefik.toml -v /var/run/docker.sock:/var/run/docker.sock traefik
 
 Some of these may fail to start others will be runing in the foreground. Just stop them using CTRL+C
