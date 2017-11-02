@@ -32,7 +32,9 @@ As last step add these files:
 /etc/systemd/system/docker-template.service
 /etc/systemd/system/docker-portainer.service
 
-And run
-systemctl enable docker-*
-systemctl start docker-*
-systemctl status docker-* for output of status of the three containers
+And run:
+    systemctl enable docker-daproxy.service
+    systemctl enable docker-portainer.service
+    systemctl enable docker-template.service
+    systemctl start docker-*
+    systemctl status docker-* for output of status of the three containers
