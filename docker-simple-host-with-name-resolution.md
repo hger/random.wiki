@@ -38,5 +38,7 @@ And run:
     systemctl enable docker-daproxy.service
     systemctl enable docker-portainer.service
     systemctl enable docker-template.service
-    systemctl start docker-*
+    systemctl start docker-daproxy.service
+    systemctl start docker-portainer.service
+    systemctl start docker-template.service
     systemctl status docker-* for output of status of the three containers
