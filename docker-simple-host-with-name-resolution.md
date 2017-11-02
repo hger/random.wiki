@@ -1,6 +1,6 @@
 Register new domain in DNS and add an alias to * in FQDN like so: *.docker.your.domain
 
-    *.docker.esss.lu.se IN  CNAME   docker.esss.lu.se.
+    *.docker.your.domain IN  CNAME   docker.your.domain.
 
 Install new server with centos 7 or other cool stuff.
 
