@@ -1,0 +1,1 @@
+So I decided to build a new simpler integration platform. It is based on CentOS 7.x, systemd and python.
