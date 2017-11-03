@@ -1,11 +1,7 @@
-
-
-Logfile location yum:
-
+**Logfile location yum:**
 In /var/log/yum.log you will find list of recent packages installed.
 
-To find what dependencies a specific package has run this command:
-
+**To find what dependencies a specific package has run this command:**
 yum deplist python-sssdconfig
 package: python-sssdconfig.noarch 1.13.0-40.el7_2.1
   dependency: python(abi) = 2.7
@@ -37,9 +33,7 @@ python-sqlite = 2.3.2
 python-uuid = 1.31
 python2 = 2.7.5
 
-
-Another great feature is the ability to downgrade an installed package:
-
+**Another great feature is the ability to downgrade an installed package:**
 yum downgrade package (the prevoious release) (or specify version)
 
 Is possible to do with rpm also:
@@ -48,8 +42,7 @@ rpm -Uvj --oldpackage package
 rpm -Uvh --force package earlier
 
  
-
-To lock a specific package to a specific version install version lock package:
+**To lock a specific package to a specific version install version lock package:**
 
 yum install yum-plugin-versionlock
 yum versionlock list
