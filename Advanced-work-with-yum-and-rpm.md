@@ -1,11 +1,13 @@
 **Logfile location yum:**
+
 In /var/log/yum.log you will find list of recent packages installed.
 
 **To find what dependencies a specific package has run this command:**
-yum deplist python-sssdconfig
-package: python-sssdconfig.noarch 1.13.0-40.el7_2.1
-  dependency: python(abi) = 2.7
-   provider: python.x86_64 2.7.5-34.el7
+
+    yum deplist python-sssdconfig
+    package: python-sssdconfig.noarch 1.13.0-40.el7_2.1
+      dependency: python(abi) = 2.7
+      provider: python.x86_64 2.7.5-34.el7
 
 Or you can use rpm command:
 
