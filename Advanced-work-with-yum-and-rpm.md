@@ -9,7 +9,7 @@ In /var/log/yum.log you will find list of recent packages installed.
       dependency: python(abi) = 2.7
       provider: python.x86_64 2.7.5-34.el7
 
-Or you can use rpm command:
+**Or you can use rpm command:**
 
     rpm -q --requires python-sssdconfig
     python(abi) = 2.7
@@ -32,7 +32,7 @@ Or you can use rpm command:
 
     yum downgrade package (the prevoious release) (or specify version)
 
-Is possible to do with rpm also:
+**Is possible to do with rpm also:**
 
     rpm -Uvj --oldpackage package
     rpm -Uvh --force package earlier
@@ -54,7 +54,7 @@ You can now run yum update -y without this package beeing updated.
 
     S(ize)M(ode)5(contents)...T(imestamp).. c(Config)
 
-rpm -Va (all installed files with changed contents)
+**rpm -Va (all installed files with changed contents)**
 
     yum install yum-plugin-verify
     yum verify package
