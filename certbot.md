@@ -4,6 +4,8 @@ Add the domain:
 
 Add the service descriptor:
 
+    cat>/etc/systemd/system/certbot.service
+
     [Unit]
     Description=Let's Encrypt renewal
     
@@ -12,6 +14,8 @@ Add the service descriptor:
     ExecStart=/bin/certbot renew --pre-hook "/bin/systemctl stop nginx.service" --post-hook "/bin/systemctl start nginx.service" --quiet --agree-tos
 
 And the timer:
+
+    cat>/etc/systemd/system/certbot.timer
 
     [Unit]
     Description=Daily renewal of Let's Encrypt's certificates
