@@ -1,7 +1,9 @@
 initial setup (manual step)
+
 certbot certonly --standalone --pre-hook "/bin/systemctl stop nginx.service" --post-hook "/bin/systemctl start nginx.service" -d dev-jira.esss.lu.se
 
 certbot certificates
+
 certbot delete --cert-name jira.esss.lu.se
 
 Add the domain:
